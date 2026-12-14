@@ -172,41 +172,13 @@ const url = 'https://gist.githubusercontent.com/BentoGambin/89d61f6c73eb59fcd165
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ps1 = s => String(s).replace(/'/g, "''");
 const $ = id => document.getElementById(id);
-const modeloErro = `**O que aconteceu**
-<!-- Descreva com suas palavras o que você tentou fazer e o que aconteceu no lugar. -->
-
-**Passos para reproduzir**
-1.
-2.
-3.
-
-**O que você esperava que acontecesse**
-
-**Mensagem de erro**
-<!-- Cole o texto completo (Mechanical: painel Mensagens; SpaceClaim: janela de erro) ou anexe um print. -->
-
-**Ambiente**
-- Programa e versão (ex.: Mechanical 2026 R1):
-- Versão do script (data da última alteração listada na página):
-`;
-const modeloRecurso = `**O que você gostaria que o script fizesse**
-<!-- Descreva o recurso novo ou a mudança que você quer. -->
-
-**Em que situação você precisa disso**
-<!-- Qual problema isso resolve no seu trabalho? -->
-
-**Como você faz hoje (opcional)**
-
-**Exemplo (opcional)**
-<!-- Anexe um print, um arquivo ou descreva um caso de uso. -->
-`;
 
 $('grupos').innerHTML = ['SpaceClaim', 'Mechanical'].map(p => {
   const itens = catalogo.map((i, n) => [i, n]).filter(([i]) => i.programa === p);
   return `<section class="grupo"><header><h2>${p} <span>${itens.length} scripts</span></h2><button class="todos" data-p="${p}">Marcar todos</button></header>
     <div class="lista">${itens.map(([i, n]) => `<div class="script"><label class="item"><input type="checkbox" id="s${n}" data-n="${n}" checked>
       <img src="${esc(i.icone)}" alt=""><span><b>${esc(i.nome)}</b>${i.descricao ? `<small>${esc(i.descricao)}</small>` : ''}</span></label>
-      <details><summary>Alterações (${i.commits.length})</summary><ul>${i.commits.map(([d, m]) => `<li><time>${esc(d)}</time>${esc(m.replace(/^[^:]*:\s*/, '').replace(/^./, c => c.toUpperCase()))}</li>`).join('')}</ul><a href="https://github.com/BentoGambin/instalador-scripts/issues/new?title=${encodeURIComponent('[' + i.nome + '] ')}&body=${encodeURIComponent(modeloErro)}" target="_blank" rel="noopener">Reportar erro</a><a href="https://github.com/BentoGambin/instalador-scripts/issues/new?title=${encodeURIComponent('[' + i.nome + '] Recurso: ')}&body=${encodeURIComponent(modeloRecurso)}" target="_blank" rel="noopener">Solicitar recurso adicional</a></details></div>`).join('')}</div></section>`;
+      <details><summary>Alterações (${i.commits.length})</summary><ul>${i.commits.map(([d, m]) => `<li><time>${esc(d)}</time>${esc(m.replace(/^[^:]*:\s*/, '').replace(/^./, c => c.toUpperCase()))}</li>`).join('')}</ul><a href="https://github.com/BentoGambin/instalador-scripts/issues/new?template=erro.yml&title=${encodeURIComponent('[' + i.nome + '] ')}&script=${encodeURIComponent(i.nome)}" target="_blank" rel="noopener">Reportar erro</a><a href="https://github.com/BentoGambin/instalador-scripts/issues/new?template=recurso.yml&title=${encodeURIComponent('[' + i.nome + '] ')}&script=${encodeURIComponent(i.nome)}" target="_blank" rel="noopener">Solicitar recurso adicional</a></details></div>`).join('')}</div></section>`;
 }).join('');
 
 const caixas = [...document.querySelectorAll('input[data-n]')];
