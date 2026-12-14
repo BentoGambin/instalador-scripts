@@ -1,0 +1,56 @@
+name: Reportar erro
+description: Um script não funcionou como esperado.
+title: "[Erro] "
+labels: ["bug"]
+assignees: ["BentoGambin"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Quanto mais detalhes, mais rápido o erro é corrigido. Anexe prints ou arquivos arrastando-os para os campos abaixo.
+  - type: input
+    id: script
+    attributes:
+      label: Script
+      description: Nome do script com o problema.
+    validations:
+      required: true
+  - type: input
+    id: ambiente
+    attributes:
+      label: Programa e versão
+      placeholder: Mechanical 2026 R1
+    validations:
+      required: true
+  - type: textarea
+    id: o-que-aconteceu
+    attributes:
+      label: O que aconteceu
+      description: O que você tentou fazer e o que aconteceu no lugar.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      value: |
+        1. 
+        2. 
+        3. 
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que você esperava que acontecesse
+  - type: textarea
+    id: mensagem
+    attributes:
+      label: Mensagem de erro
+      description: Cole o texto completo (Mechanical - painel Mensagens; SpaceClaim - janela de erro) ou anexe um print.
+      render: text
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do script
+      description: Data da última alteração listada na página do instalador.

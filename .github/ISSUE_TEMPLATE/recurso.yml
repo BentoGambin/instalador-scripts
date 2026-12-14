@@ -1,0 +1,40 @@
+name: Solicitar recurso adicional
+description: Sugerir um recurso novo ou uma melhoria em um script.
+title: "[Recurso] "
+labels: ["enhancement"]
+assignees: ["BentoGambin"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Descreva o que você precisa. Anexe prints ou arquivos arrastando-os para os campos abaixo.
+  - type: input
+    id: script
+    attributes:
+      label: Script
+      description: Nome do script que receberia o recurso.
+    validations:
+      required: true
+  - type: textarea
+    id: recurso
+    attributes:
+      label: O que você gostaria que o script fizesse
+    validations:
+      required: true
+  - type: textarea
+    id: situacao
+    attributes:
+      label: Em que situação você precisa disso
+      description: Qual problema isso resolve no seu trabalho?
+    validations:
+      required: true
+  - type: textarea
+    id: hoje
+    attributes:
+      label: Como você faz hoje
+      description: Opcional.
+  - type: textarea
+    id: exemplo
+    attributes:
+      label: Exemplo
+      description: Opcional. Anexe um print, um arquivo ou descreva um caso de uso.
